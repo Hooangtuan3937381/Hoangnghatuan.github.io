@@ -1,126 +1,423 @@
-<!DOCTYPE html><html lang="vi">
+
+<!DOCTYPE html>
+<html lang="vi">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hoàng Tuấn | Website Cá Nhân</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HNT Study - Học tập thông minh</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
   <style>
-    :root{
-      --bg1:#0f2027; --bg2:#203a43; --bg3:#2c5364;
-      --card:#0b1f2a; --accent:#00d2ff; --accent2:#3a7bd5;
-      --text:#eaf6ff; --muted:#b8d6ea;
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f4f7fb;
+      color: #18233c;
     }
-    *{box-sizing:border-box}
-    body{
-      margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu;
-      color:var(--text);
-      background:linear-gradient(180deg,var(--bg1),var(--bg2),var(--bg3));
-      min-height:100vh;
+    header {
+      background: #101c36;
+      color: white;
+      padding: 20px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
     }
-    header{
-      padding:64px 16px 48px; text-align:center;
+    .logo { font-size: 23px; font-weight: bold; }
+    .logo span { color: #65a8ff; }
+    nav { display: flex; gap: 10px; flex-wrap: wrap; }
+    nav button {
+      background: transparent;
+      color: white;
+      border: 0;
+      padding: 10px;
+      cursor: pointer;
+      border-radius: 7px;
     }
-    header h1{font-size:clamp(28px,4vw,44px); margin:0 0 8px}
-    header p{color:var(--muted); margin:0}
-    .container{max-width:1100px; margin:auto; padding:16px}
-    .grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px}
-    .card{
-      background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));
-      border:1px solid rgba(255,255,255,.12);
-      border-radius:20px; padding:20px; box-shadow:0 20px 40px rgba(0,0,0,.25);
+    nav button:hover { background: #293957; }
+    .hero {
+      background: linear-gradient(120deg, #142647, #2363ba);
+      color: white;
+      padding: 55px 7%;
     }
-    .card h2{margin-top:0}
-    .tag{display:inline-block; padding:6px 10px; border-radius:999px; font-size:12px;
-      background:rgba(0,210,255,.15); border:1px solid rgba(0,210,255,.35)}
-    .btn{
-      display:inline-flex; align-items:center; gap:8px; padding:10px 14px;
-      border-radius:14px; border:1px solid rgba(0,210,255,.5);
-      background:linear-gradient(90deg,var(--accent),var(--accent2));
-      color:#001018; font-weight:600; cursor:pointer; text-decoration:none
+    .hero h1 { font-size: clamp(30px, 5vw, 48px); margin: 0 0 15px; }
+    .hero p { line-height: 1.7; max-width: 600px; color: #e0eaff; }
+    .primary {
+      border: 0;
+      border-radius: 9px;
+      padding: 12px 18px;
+      background: #4d91f7;
+      color: white;
+      cursor: pointer;
+      font-weight: bold;
     }
-    .btn.secondary{background:transparent; color:var(--text)}
-    footer{padding:32px 16px; text-align:center; color:var(--muted)}
-    canvas{width:100%; height:260px; display:block}
+    main { padding: 30px 7%; min-height: 350px; }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 16px;
+      margin-bottom: 35px;
+    }
+    .stat, .card {
+      background: white;
+      border: 1px solid #e3eaf4;
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 5px 18px #14264708;
+    }
+    .stat strong { display: block; font-size: 28px; margin-bottom: 8px; }
+    .muted { color: #738098; font-size: 14px; }
+    h2 { margin-top: 0; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+    }
+    .card h3 { margin-top: 8px; }
+    .tag {
+      color: #2363ba;
+      background: #eaf2ff;
+      padding: 6px 9px;
+      border-radius: 7px;
+      display: inline-block;
+      font-size: 12px;
+    }
+    .card button { margin-top: 12px; }
+    .question {
+      padding: 18px 0;
+      border-bottom: 1px solid #e6eaf1;
+    }
+    .question label {
+      display: block;
+      margin: 12px 0;
+      cursor: pointer;
+    }
+    #message { margin-top: 15px; font-weight: bold; }
+    footer {
+      text-align: center;
+      padding: 25px;
+      color: #738098;
+    }
+    input[type="search"] {
+      width: 100%;
+      max-width: 450px;
+      padding: 12px;
+      border: 1px solid #ccd6e5;
+      border-radius: 8px;
+      margin: 10px 0 20px;
+      font-size: 15px;
+    }
   </style>
 </head>
 <body>
   <header>
-    <h1>Hoàng Tuấn</h1>
-    <p>Học sinh lớp 10 • Lập trình • Toán • Đồ thị & Animation</p>
-    <div style="margin-top:16px">
-      <a class="btn" href="#projects">Dự án</a>
-      <a class="btn secondary" href="#contact">Liên hệ</a>
-    </div>
-  </header>  <main class="container">
-    <section class="grid">
-      <div class="card">
-        <h2>👋 Giới thiệu</h2>
-        <p>Mình yêu thích lập trình (C++, Web), đặc biệt là các sản phẩm trực quan như vẽ đồ thị hàm số, hiệu ứng và animation.</p>
-        <span class="tag">C++</span> <span class="tag">HTML/CSS</span> <span class="tag">JavaScript</span>
-      </div>
-      <div class="card">
-        <h2>📈 Demo đồ thị</h2>
-        <canvas id="graph"></canvas>
-        <p style="color:var(--muted)">Parabol xuất hiện từ từ, đổi màu mượt.</p>
-      </div>
-    </section><section id="projects" class="grid" style="margin-top:16px">
-  <div class="card">
-    <h2>🚀 Dự án 1</h2>
-    <p>Web vẽ parabol bằng Canvas + animation.</p>
-    <a class="btn" href="#">Xem</a>
-  </div>
-  <div class="card">
-    <h2>🎮 Dự án 2</h2>
-    <p>Mini game / demo hiệu ứng.</p>
-    <a class="btn" href="#">Xem</a>
-  </div>
-  <div class="card">
-    <h2>🌐 Dự án 3</h2>
-    <p>Website cá nhân (GitHub Pages).</p>
-    <a class="btn" href="#">Xem</a>
-  </div>
-</section>
+    <div class="logo">HNT <span>Study.</span></div>
+    <nav>
+      <button onclick="showPage('home')">Trang chủ</button>
+      <button onclick="showPage('documents')">Tài liệu</button>
+      <button onclick="showPage('quiz')">Kiểm tra</button>
+    </nav>
+  </header>
 
-<section id="contact" class="grid" style="margin-top:16px">
-  <div class="card">
-    <h2>📬 Liên hệ</h2>
-    <p>Email: yourmail@example.com</p>
-    <p>GitHub: github.com/yourname</p>
-  </div>
-</section>
+  <section class="hero">
+    <h1>Học tập thông minh,<br>phát triển mỗi ngày.</h1>
+    <p>
+      Khám phá tài liệu, luyện tập kiến thức và theo dõi
+      hành trình học tập của bạn trên HNT Study.
+    </p>
+    <button class="primary" onclick="showPage('documents')">
+      Khám phá tài liệu →
+    </button>
+  </section>
 
-  </main>  <footer>© 2025 Hoàng Tuấn</footer>  <script>
-    // Vẽ parabol + animation
-    const c = document.getElementById('graph');
-    const ctx = c.getContext('2d');
-    function resize(){ c.width = c.clientWidth*devicePixelRatio; c.height = c.clientHeight*devicePixelRatio; }
-    window.addEventListener('resize', resize); resize();
+  <main id="app"></main>
 
-    let t = 0;
-    function draw(){
-      ctx.clearRect(0,0,c.width,c.height);
-      const w=c.width, h=c.height;
-      // trục
-      ctx.strokeStyle='rgba(255,255,255,.3)'; ctx.lineWidth=2;
-      ctx.beginPath(); ctx.moveTo(0,h/2); ctx.lineTo(w,h/2); ctx.stroke();
-      ctx.beginPath(); ctx.moveTo(w/2,0); ctx.lineTo(w/2,h); ctx.stroke();
+  <footer>© 2026 HNT Study · Nền tảng học tập của bạn</footer>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    // Thông tin lấy từ Supabase Dashboard
+    const SUPABASE_URL = "https://cudzndkigzvytjlawbbb.supabase.co";
+    const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_y84vBqGvBSf5bmx2TViq2w_umSrZh__";
 
-      // parabol y = ax^2
-      const a = 0.004;
-      const maxX = (w/2)*Math.min(1,t);
-      ctx.beginPath();
-      for(let x=-maxX; x<=maxX; x+=2){
-        const y = a*x*x;
-        const sx = w/2 + x;
-        const sy = h/2 - y;
-        if(x===-maxX) ctx.moveTo(sx,sy); else ctx.lineTo(sx,sy);
+// Khởi tạo kết nối
+    const supabaseClient = window.supabase.createClient(
+        SUPABASE_URL,
+        SUPABASE_PUBLISHABLE_KEY
+        );
+
+    console.log("Đã khởi tạo Supabase client!");
+    
+async function loadDocumentsFromSupabase() {
+  const { data, error } = await supabaseClient
+    .from("documents")
+    .select("*")
+    .order("id", { ascending: false });
+
+  if (error) {
+    console.error("Không tải được tài liệu:", error);
+    return;
+  }
+
+  console.log("Đã tải tài liệu:", data);
+
+  // Hiển thị bằng hàm renderDocuments hiện có
+  if (typeof renderDocuments === "function") {
+    renderDocuments(data);
+  }
+}
+
+async function testSupabaseConnection() {
+  const { data, error } = await supabaseClient
+    .from("documents")
+    .select("id, title, subject, description, file_url");
+
+  if (error) {
+    console.error("Lỗi đọc tài liệu:", error);
+    return;
+  }
+
+  console.log("Kết nối Supabase thành công!");
+  console.table(data);
+}
+
+testSupabaseConnection();
+
+    // Dữ liệu mẫu. Sau này sẽ lấy từ Supabase.
+    const documents = [
+      {
+        title: "Toán học lớp 10",
+        subject: "Toán học",
+        description: "Ôn tập kiến thức và các dạng bài tập Toán 10.",
+        icon: "📐"
+      },
+      {
+        title: "Vật lý lớp 10",
+        subject: "Vật lý",
+        description: "Tổng hợp kiến thức và bài tập Vật lý.",
+        icon: "⚡"
+      },
+      {
+        title: "Hóa học lớp 10",
+        subject: "Hóa học",
+        description: "Lý thuyết cơ bản và câu hỏi ôn tập.",
+        icon: "🧪"
       }
-      const grad = ctx.createLinearGradient(0,0,0,h);
-      grad.addColorStop(0,'#00d2ff'); grad.addColorStop(1,'#3a7bd5');
-      ctx.strokeStyle=grad; ctx.lineWidth=4; ctx.stroke();
+    ];
 
-      t = Math.min(1, t + 0.01);
-      requestAnimationFrame(draw);
+    const questions = [
+      {
+        text: "Giá trị của 2 + 3 là bao nhiêu?",
+        answers: ["4", "5", "6", "7"],
+        correct: 1
+      },
+      {
+        text: "HTML chủ yếu dùng để làm gì?",
+        answers: [
+          "Tạo cấu trúc trang web",
+          "Quản lý cơ sở dữ liệu",
+          "Biên dịch C++",
+          "Thiết kế hệ điều hành"
+        ],
+        correct: 0
+      },
+      {
+        text: "JavaScript có thể làm gì trên website?",
+        answers: [
+          "Chỉ hiển thị hình ảnh",
+          "Chỉ đổi màu nền",
+          "Xử lý tương tác người dùng",
+          "Chỉ tạo thư mục"
+        ],
+        correct: 2
+      }
+    ];
+
+    let bestScore = Number(
+      localStorage.getItem("hntBestScore") || 0
+    );
+
+    function showPage(page) {
+      const app = document.getElementById("app");
+
+      if (page === "home") {
+        app.innerHTML = `
+          <div class="stats">
+            <div class="stat">
+              <strong>03</strong>
+              <span class="muted">Tài liệu mẫu</span>
+            </div>
+            <div class="stat">
+              <strong>03</strong>
+              <span class="muted">Câu hỏi mẫu</span>
+            </div>
+            <div class="stat">
+              <strong>${bestScore}/100</strong>
+              <span class="muted">Điểm cao nhất trên máy này</span>
+            </div>
+          </div>
+          <h2>Bắt đầu học tập</h2>
+          <div class="grid">
+            <div class="card">
+              <span class="tag">THƯ VIỆN</span>
+              <h3>Kho tài liệu</h3>
+              <p class="muted">Tìm kiếm kiến thức theo môn học.</p>
+              <button class="primary"
+                onclick="showPage('documents')">
+                Xem tài liệu
+              </button>
+            </div>
+            <div class="card">
+              <span class="tag">LUYỆN TẬP</span>
+              <h3>Kiểm tra kiến thức</h3>
+              <p class="muted">Làm bài trắc nghiệm và nhận điểm.</p>
+              <button class="primary"
+                onclick="showPage('quiz')">
+                Làm bài ngay
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      if (page === "documents") {
+        app.innerHTML = `
+          <h2>Thư viện tài liệu</h2>
+          <p class="muted">Chọn môn học bạn muốn ôn tập.</p>
+          <input type="search" id="search"
+            placeholder="Tìm kiếm tài liệu..."
+            oninput="filterDocuments()">
+          <div class="grid" id="documentList"></div>
+        `;
+        renderDocuments(documents);
+      }
+
+      if (page === "quiz") {
+        app.innerHTML = `
+          <h2>Bài kiểm tra kiến thức</h2>
+          <p class="muted">
+            Bài kiểm tra mẫu gồm ${questions.length} câu hỏi.
+          </p>
+          <form id="quizForm">
+            ${questions.map((q, i) => `
+              <div class="card question">
+                <strong>Câu ${i + 1}: ${q.text}</strong>
+                ${q.answers.map((answer, j) => `
+                  <label>
+                    <input type="radio"
+                      name="q${i}" value="${j}" required>
+                    ${answer}
+                  </label>
+                `).join("")}
+              </div>
+            `).join("")}
+            <br>
+            <button class="primary" type="submit">
+              Nộp bài và xem điểm
+            </button>
+          </form>
+          <div id="message"></div>
+        `;
+
+        document.getElementById("quizForm").onsubmit = (event) => {
+          event.preventDefault();
+          const data = new FormData(event.target);
+          let correct = 0;
+
+          questions.forEach((q, i) => {
+            if (Number(data.get("q" + i)) === q.correct) {
+              correct++;
+            }
+          });
+
+          const score = Math.round(
+            correct / questions.length * 100
+          );
+
+          bestScore = Math.max(bestScore, score);
+          localStorage.setItem("hntBestScore", bestScore);
+
+          document.getElementById("message").textContent =
+            `Bạn trả lời đúng ${correct}/${questions.length} câu. ` +
+            `Điểm: ${score}/100.`;
+
+          event.target.querySelectorAll("input, button")
+            .forEach(el => el.disabled = true);
+        };
+      }
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
-    draw();
-  </script></body>
+
+    
+
+function renderDocuments(items) {
+  const list = document.getElementById("documentList");
+
+  if (!list) {
+    console.error('Không tìm thấy phần tử documentList trong HTML.');
+    return;
+  }
+
+  if (!items || items.length === 0) {
+    list.innerHTML = "<p>Không tìm thấy tài liệu phù hợp.</p>";
+    return;
+  }
+
+  list.innerHTML = items.map(doc => `
+    <div class="card">
+      <span style="font-size:30px">📚</span>
+      <h3>${escapeHTML(doc.title || "Tài liệu chưa có tên")}</h3>
+      <span class="tag">${escapeHTML(doc.subject || "Chưa phân loại")}</span>
+      <p class="muted">${escapeHTML(doc.description || "Chưa có mô tả.")}</p>
+      ${
+        doc.file_url
+          ? `<a class="primary"
+               href="${escapeHTML(doc.file_url)}"
+               target="_blank"
+               rel="noopener noreferrer">
+               Xem tài liệu
+             </a>`
+          : `<button class="primary" disabled>
+               Chưa có tệp tài liệu
+             </button>`
+      }
+    </div>
+  `).join("");
+}
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[char]);
+}
+
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[char]);
+}
+
+    function filterDocuments() {
+      const keyword = document.getElementById("search")
+        .value.trim().toLocaleLowerCase("vi");
+
+      renderDocuments(documents.filter(doc =>
+        (doc.title + " " + doc.subject + " " + doc.description)
+          .toLocaleLowerCase("vi").includes(keyword)
+      ));
+    }
+
+    showPage("home");
+  </script>
+</body>
 </html>
